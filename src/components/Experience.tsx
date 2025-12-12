@@ -3,70 +3,36 @@
 import { motion } from 'framer-motion'
 import { useInView } from 'framer-motion'
 import { useRef } from 'react'
-import { HiBriefcase, HiAcademicCap } from 'react-icons/hi'
-
-const experiences = [
-  {
-    type: 'work',
-    title: 'Senior Full Stack Developer',
-    company: 'Tech Company',
-    location: 'Remoto',
-    period: '2022 - Presente',
-    description: [
-      'Lideré el desarrollo de una plataforma SaaS que incrementó la eficiencia operativa en un 40%.',
-      'Implementé arquitectura de microservicios reduciendo el tiempo de respuesta en un 60%.',
-      'Mentoría a equipo de 5 desarrolladores junior, mejorando sus habilidades técnicas.',
-      'Colaboré con equipos de producto y diseño para definir requisitos técnicos.',
-    ],
-    technologies: ['React', 'Node.js', 'AWS', 'PostgreSQL', 'Docker'],
-  },
-  {
-    type: 'work',
-    title: 'Full Stack Developer',
-    company: 'Startup Innovadora',
-    location: 'Ciudad, País',
-    period: '2020 - 2022',
-    description: [
-      'Desarrollé aplicaciones web responsive utilizando React y Next.js.',
-      'Diseñé e implementé APIs RESTful con Node.js y Express.',
-      'Optimicé rendimiento del frontend reduciendo tiempo de carga en 50%.',
-      'Participé en sprints ágiles y revisiones de código.',
-    ],
-    technologies: ['React', 'Next.js', 'Express', 'MongoDB', 'Tailwind CSS'],
-  },
-  {
-    type: 'work',
-    title: 'Frontend Developer',
-    company: 'Agencia Digital',
-    location: 'Ciudad, País',
-    period: '2018 - 2020',
-    description: [
-      'Creé interfaces de usuario atractivas y funcionales para clientes diversos.',
-      'Implementé diseños responsive siguiendo principios de UI/UX.',
-      'Colaboré con diseñadores para traducir mockups en código funcional.',
-    ],
-    technologies: ['JavaScript', 'React', 'CSS3', 'SASS', 'Git'],
-  },
-]
+import { HiAcademicCap, HiLightBulb, HiBookOpen, HiCode } from 'react-icons/hi'
 
 const education = [
   {
-    type: 'education',
-    title: 'Ingeniería en Sistemas',
-    company: 'Universidad Nacional',
-    period: '2014 - 2018',
-    description: ['Especialización en desarrollo de software y bases de datos.'],
+    title: 'Ingeniería en Sistemas / Desarrollo de Software',
+    institution: 'Tu Universidad',
+    period: '2020 - Presente',
+    description: 'Formación en desarrollo de software, bases de datos, algoritmos y estructuras de datos.',
+    icon: HiAcademicCap,
+  },
+]
+
+const courses = [
+  {
+    title: 'Desarrollo Web Full Stack',
+    platform: 'Platzi / Udemy / Coursera',
+    year: '2024',
+    skills: ['React', 'Next.js', 'Node.js', 'MongoDB'],
   },
   {
-    type: 'education',
-    title: 'Certificaciones',
-    company: 'Plataformas Online',
-    period: '2018 - Presente',
-    description: [
-      'AWS Certified Developer - Associate',
-      'Meta Frontend Developer Professional Certificate',
-      'MongoDB Certified Developer',
-    ],
+    title: 'JavaScript Moderno',
+    platform: 'Plataforma Online',
+    year: '2024',
+    skills: ['ES6+', 'TypeScript', 'APIs'],
+  },
+  {
+    title: 'Diseño UI/UX',
+    platform: 'Plataforma Online',
+    year: '2023',
+    skills: ['Figma', 'Tailwind CSS', 'Responsive Design'],
   },
 ]
 
@@ -91,126 +57,181 @@ export default function Experience() {
               transition={{ duration: 0.5 }}
               className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary-500/10 mb-6"
             >
-              <HiBriefcase className="text-3xl text-primary-400" />
+              <HiAcademicCap className="text-3xl text-primary-400" />
             </motion.div>
             <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
-              Experiencia & <span className="text-gradient">Educación</span>
+              Formación & <span className="text-gradient">Aprendizaje</span>
             </h2>
             <p className="text-gray-400 max-w-2xl mx-auto">
-              Mi trayectoria profesional y formación académica
+              Mi camino de aprendizaje continuo en el desarrollo web
             </p>
           </div>
 
-          <div className="grid lg:grid-cols-3 gap-12">
-            {/* Experience Timeline */}
-            <div className="lg:col-span-2">
-              <h3 className="text-xl font-semibold text-white mb-8 flex items-center">
-                <HiBriefcase className="text-primary-400 mr-3" />
-                Experiencia Laboral
-              </h3>
-              
-              <div className="relative">
-                {/* Timeline Line */}
-                <div className="absolute left-0 top-0 bottom-0 w-px bg-gray-700" />
-
-                {experiences.map((exp, index) => (
+          <div className="grid lg:grid-cols-2 gap-12">
+            {/* Left Column - Education & Courses */}
+            <div className="space-y-8">
+              {/* Education */}
+              <div>
+                <h3 className="text-xl font-semibold text-white mb-6 flex items-center">
+                  <HiAcademicCap className="text-primary-400 mr-3" />
+                  Educación
+                </h3>
+                
+                {education.map((edu, index) => (
                   <motion.div
-                    key={`${exp.title}-${exp.company}`}
+                    key={edu.title}
                     initial={{ opacity: 0, x: -20 }}
                     animate={isInView ? { opacity: 1, x: 0 } : {}}
                     transition={{ duration: 0.5, delay: 0.1 * index }}
-                    className="relative pl-8 pb-10 last:pb-0"
+                    className="glass rounded-2xl p-6"
                   >
-                    {/* Timeline Dot */}
-                    <div className="absolute left-0 top-0 w-2 h-2 bg-primary-500 rounded-full transform -translate-x-1/2" />
-                    
-                    <div className="glass rounded-lg p-6 ml-4">
-                      <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
-                        <div>
-                          <h4 className="text-lg font-semibold text-white">
-                            {exp.title}
-                          </h4>
-                          <p className="text-primary-400">{exp.company}</p>
-                        </div>
-                        <span className="text-gray-500 text-sm font-mono mt-2 md:mt-0">
-                          {exp.period}
-                        </span>
+                    <div className="flex items-start gap-4">
+                      <div className="w-12 h-12 rounded-xl bg-primary-500/10 flex items-center justify-center flex-shrink-0">
+                        <edu.icon className="text-2xl text-primary-400" />
                       </div>
-                      
-                      <ul className="space-y-2 mb-4">
-                        {exp.description.map((item, i) => (
-                          <li key={i} className="text-gray-400 text-sm flex">
-                            <span className="text-primary-400 mr-2">▹</span>
-                            {item}
-                          </li>
-                        ))}
-                      </ul>
-                      
-                      <div className="flex flex-wrap gap-2">
-                        {exp.technologies.map((tech) => (
-                          <span
-                            key={tech}
-                            className="px-2 py-1 text-xs font-mono text-primary-400 bg-primary-500/10 rounded"
-                          >
-                            {tech}
-                          </span>
-                        ))}
+                      <div>
+                        <h4 className="text-lg font-semibold text-white mb-1">
+                          {edu.title}
+                        </h4>
+                        <p className="text-primary-400 text-sm">{edu.institution}</p>
+                        <p className="text-gray-500 text-sm font-mono mb-2">{edu.period}</p>
+                        <p className="text-gray-400 text-sm">{edu.description}</p>
                       </div>
                     </div>
                   </motion.div>
                 ))}
               </div>
+
+              {/* Courses */}
+              <div>
+                <h3 className="text-xl font-semibold text-white mb-6 flex items-center">
+                  <HiBookOpen className="text-primary-400 mr-3" />
+                  Cursos & Certificaciones
+                </h3>
+                
+                <div className="space-y-4">
+                  {courses.map((course, index) => (
+                    <motion.div
+                      key={course.title}
+                      initial={{ opacity: 0, x: -20 }}
+                      animate={isInView ? { opacity: 1, x: 0 } : {}}
+                      transition={{ duration: 0.5, delay: 0.2 + index * 0.1 }}
+                      className="glass rounded-xl p-5 hover:bg-white/5 transition-colors"
+                    >
+                      <div className="flex items-center justify-between mb-2">
+                        <h4 className="text-white font-medium">{course.title}</h4>
+                        <span className="text-primary-400 text-sm font-mono">{course.year}</span>
+                      </div>
+                      <p className="text-gray-500 text-sm mb-3">{course.platform}</p>
+                      <div className="flex flex-wrap gap-2">
+                        {course.skills.map((skill) => (
+                          <span
+                            key={skill}
+                            className="px-2 py-1 text-xs font-mono text-primary-400 bg-primary-500/10 rounded"
+                          >
+                            {skill}
+                          </span>
+                        ))}
+                      </div>
+                    </motion.div>
+                  ))}
+                </div>
+              </div>
             </div>
 
-            {/* Education */}
-            <div>
-              <h3 className="text-xl font-semibold text-white mb-8 flex items-center">
-                <HiAcademicCap className="text-primary-400 mr-3" />
-                Educación
-              </h3>
+            {/* Right Column - Interests & Goals */}
+            <div className="space-y-8">
+              {/* Areas of Interest */}
+              <motion.div
+                initial={{ opacity: 0, x: 20 }}
+                animate={isInView ? { opacity: 1, x: 0 } : {}}
+                transition={{ duration: 0.5, delay: 0.3 }}
+                className="glass rounded-2xl p-6"
+              >
+                <h3 className="text-xl font-semibold text-white mb-6 flex items-center">
+                  <HiCode className="text-primary-400 mr-3" />
+                  Áreas de Interés
+                </h3>
+                
+                <div className="grid grid-cols-2 gap-3">
+                  {[
+                    { name: 'Frontend', icon: '🎨' },
+                    { name: 'Backend', icon: '⚙️' },
+                    { name: 'React & Next.js', icon: '⚛️' },
+                    { name: 'Node.js', icon: '🟢' },
+                    { name: 'Bases de Datos', icon: '🗄️' },
+                    { name: 'APIs REST', icon: '🔌' },
+                    { name: 'TypeScript', icon: '📘' },
+                    { name: 'Git & GitHub', icon: '🐙' },
+                  ].map((item, index) => (
+                    <motion.div
+                      key={item.name}
+                      initial={{ opacity: 0, scale: 0.8 }}
+                      animate={isInView ? { opacity: 1, scale: 1 } : {}}
+                      transition={{ duration: 0.3, delay: 0.4 + index * 0.05 }}
+                      className="flex items-center gap-2 px-3 py-2 bg-white/5 rounded-xl hover:bg-white/10 transition-colors"
+                    >
+                      <span>{item.icon}</span>
+                      <span className="text-gray-300 text-sm">{item.name}</span>
+                    </motion.div>
+                  ))}
+                </div>
+              </motion.div>
 
-              <div className="space-y-6">
-                {education.map((edu, index) => (
-                  <motion.div
-                    key={edu.title}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={isInView ? { opacity: 1, y: 0 } : {}}
-                    transition={{ duration: 0.5, delay: 0.3 + index * 0.1 }}
-                    className="glass rounded-lg p-6"
-                  >
-                    <h4 className="text-lg font-semibold text-white mb-1">
-                      {edu.title}
-                    </h4>
-                    <p className="text-primary-400 text-sm mb-1">{edu.company}</p>
-                    <p className="text-gray-500 text-sm font-mono mb-3">
-                      {edu.period}
+              {/* Goals / What I'm Looking For */}
+              <motion.div
+                initial={{ opacity: 0, x: 20 }}
+                animate={isInView ? { opacity: 1, x: 0 } : {}}
+                transition={{ duration: 0.5, delay: 0.4 }}
+                className="glass rounded-2xl p-6"
+              >
+                <h3 className="text-xl font-semibold text-white mb-6 flex items-center">
+                  <HiLightBulb className="text-primary-400 mr-3" />
+                  Lo que Busco
+                </h3>
+                
+                <div className="space-y-4">
+                  <div className="flex items-start gap-3">
+                    <span className="text-primary-400 mt-1">🚀</span>
+                    <p className="text-gray-400">
+                      <span className="text-white font-medium">Mi primera oportunidad</span> en desarrollo web donde pueda aplicar y expandir mis conocimientos.
                     </p>
-                    <ul className="space-y-1">
-                      {edu.description.map((item, i) => (
-                        <li key={i} className="text-gray-400 text-sm flex">
-                          <span className="text-primary-400 mr-2">▹</span>
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                  </motion.div>
-                ))}
-              </div>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <span className="text-primary-400 mt-1">💡</span>
+                    <p className="text-gray-400">
+                      <span className="text-white font-medium">Aprender de profesionales</span> experimentados y colaborar en proyectos reales.
+                    </p>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <span className="text-primary-400 mt-1">🎯</span>
+                    <p className="text-gray-400">
+                      <span className="text-white font-medium">Crecer como desarrollador</span> Full Stack y aportar valor desde el primer día.
+                    </p>
+                  </div>
+                </div>
+              </motion.div>
 
-              {/* Download CV Button */}
+              {/* CTA */}
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={isInView ? { opacity: 1 } : {}}
                 transition={{ duration: 0.5, delay: 0.6 }}
-                className="mt-8"
+                className="flex gap-4"
               >
                 <a
                   href="/cv.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="block w-full text-center px-6 py-3 bg-primary-600 hover:bg-primary-700 text-white rounded-lg font-medium transition-all duration-300"
+                  className="flex-1 text-center px-6 py-3 bg-primary-600 hover:bg-primary-700 text-white rounded-xl font-medium transition-all duration-300"
                 >
                   Descargar CV
+                </a>
+                <a
+                  href="#contact"
+                  className="flex-1 text-center px-6 py-3 border border-gray-600 hover:border-primary-500 text-gray-300 hover:text-primary-400 rounded-xl font-medium transition-all duration-300"
+                >
+                  Contactar
                 </a>
               </motion.div>
             </div>
